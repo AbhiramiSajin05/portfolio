@@ -1,0 +1,32 @@
+const themeBtn = document.getElementById("theme-btn");
+
+themeBtn.addEventListener("click", () => {
+document.body.classList.toggle("light");
+
+if(document.body.classList.contains("light")){
+themeBtn.innerHTML="☀️";
+}
+else{
+themeBtn.innerHTML="🌙";
+}
+});
+
+window.addEventListener("scroll", reveal);
+
+function reveal(){
+
+const reveals=document.querySelectorAll(".reveal");
+
+for(let i=0;i<reveals.length;i++){
+
+let windowHeight=window.innerHeight;
+let revealTop=reveals[i].getBoundingClientRect().top;
+let revealPoint=100;
+
+if(revealTop < windowHeight-revealPoint){
+reveals[i].classList.add("active");
+}
+}
+}
+
+reveal();
